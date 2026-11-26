@@ -17,6 +17,8 @@ Leave the lamp on a little longer. The next writer is already hoping."""
 
 
 def main() -> None:
+    if not 1 <= len(TEXT) <= 1000 or not TEXT.strip():
+        raise ValueError("entry text must be 1-1000 characters, not only whitespace")
     out_dir = Path("/output")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
